@@ -29,7 +29,7 @@ def search_and_categorize_files(base_dir):
     print("\n__directory file list__")
     for file in (base_dir.rglob("*")):
         print(file)
-        if str(file).startswith(str(base_dir/"sorted")): #if file contains "base_dir/sorted" in it
+        if str(file).startswith(str(base_dir/"sorted")): # skip if file contains "base_dir/sorted" in it
             continue
         for category,extension in FILE_CATEGORIES.items():
             if file.suffix in extension:
