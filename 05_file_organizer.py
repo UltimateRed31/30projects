@@ -25,7 +25,7 @@ def create_directories():
 
 
 # search and categorize files
-def search_and_categorize_files(base_dir):
+def search_and_categorize_files(base_dir:Path):
     print("\n__directory file list__")
     for file in (base_dir.rglob("*")):
         print(file)
@@ -49,7 +49,7 @@ def main():
     print(f"target directory is {target_directory}")
     if target_directory.exists():
         if input(f"the target directory ({target_directory}) is already existed! \nAre you sure to continue? (y/n): ") == 'y':
-            passcreate_directories()
+            create_directories()
             search_and_categorize_files(base_directory)
         else:
             return
