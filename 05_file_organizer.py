@@ -40,11 +40,21 @@ def search_and_categorize_files(base_dir):
                     print(f"ops! duplicate files in {file}")
                     pass
     
-    print(f"organizing files completed in directory {str(target_directory)}")
+    print(f"organizing files completed in the base directory {str(target_directory)}")
 
 
 # run the application
-print(f"base directory is {base_directory}")
-print(f"target directory is {target_directory}")
-create_directories()
-search_and_categorize_files(base_directory)
+def main():
+    print(f"base directory is {base_directory}")
+    print(f"target directory is {target_directory}")
+    if target_directory.exists():
+        if input(f"the target directory ({target_directory}) is already existed! \nAre you sure to continue? (y/n): ") == 'y':
+            passcreate_directories()
+            search_and_categorize_files(base_directory)
+        else:
+            return
+    create_directories()
+    search_and_categorize_files(base_directory)
+    return
+
+main()
