@@ -7,7 +7,7 @@ def isPalindrome(text: str):
     l = len(text_nospace) - 1
     half = int(l/2)
     for letter in text_nospace:
-        if(l>=half):
+        if(l>half):
             if (letter==text_nospace[l]):
                 l=l-1
             else:
